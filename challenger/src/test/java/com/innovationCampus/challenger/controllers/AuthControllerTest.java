@@ -25,7 +25,6 @@ class AuthControllerTest extends AbstractIntegrationTest {
     @Test
     void signup_shouldCreateUserAndReturnToken() throws Exception {
         SignUpRequest signUpRequest = new SignUpRequest("testuser", "testtag", "test@test.com", "password");
-
         mockMvc.perform(post("/auth/signup")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(signUpRequest)))
